@@ -1,2 +1,8 @@
 .git
 .gitmodules
+*.s9pk
+node_modules
+javascript
+startos
+assets
+.github

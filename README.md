@@ -1,26 +1,24 @@
 <p align="center">
-  <img src="icon.svg" alt="Hello World Logo" width="21%">
+  <img src="icon.png" alt="Spaces Hex Tool Logo" width="21%">
 </p>
 
-# Hello World on StartOS
+# Spaces Hex Tool on StartOS
 
-> **Upstream repo:** <https://github.com/Start9Labs/hello-world>
+> **Upstream repo:** <https://github.com/horologger/spaces-hex-tool>
 
-A minimal reference service for StartOS. It displays a simple web page — nothing more. Use [this repository](https://github.com/Start9Labs/hello-world-startos) as a template when packaging a new service for StartOS.
-
-## Getting Started
-
-To learn how to use this template to create your own StartOS service package, see the [Packaging Guide](https://docs.start9.com/packaging).
+A web-based utility for composing VTLV (Version-Type-Length-Value) hex strings used by the [Bitcoin Spaces Protocol](https://spacesprotocol.org/). Build structured payloads containing Nostr pubkeys, DIDs, DNS records, Bitcoin addresses, and more, then copy the result for use with `space-cli setrawfallback`.
 
 ---
 
 ## Container Runtime
 
-| Property      | Value                                  |
-| ------------- | -------------------------------------- |
-| Image         | `ghcr.io/start9labs/hello-world` |
-| Architectures | x86_64, aarch64, riscv64               |
-| Entrypoint    | `hello-world`                          |
+| Property      | Value                             |
+| ------------- | --------------------------------- |
+| Image         | Custom (`dockerBuild` from source)|
+| Architectures | x86_64, aarch64                   |
+| Entrypoint    | `nginx -g 'daemon off;'`         |
+
+The image is a multi-stage build: Node 22 Alpine compiles the Expo web app into static files, then nginx:alpine serves them.
 
 ## Volumes
 
@@ -28,11 +26,13 @@ To learn how to use this template to create your own StartOS service package, se
 | ------ | ----------- | --------------- |
 | `main` | `/data`     | Persistent data |
 
+Note: This app stores user state in browser localStorage. The server-side volume is minimal.
+
 ## Network Interfaces
 
-| Interface | Port | Protocol | Purpose              |
-| --------- | ---- | -------- | -------------------- |
-| Web UI    | 80   | HTTP     | Hello World web page |
+| Interface | Port | Protocol | Purpose                       |
+| --------- | ---- | -------- | ----------------------------- |
+| Web UI    | 80   | HTTP     | Spaces Hex Tool web interface |
 
 ## Actions
 
@@ -63,9 +63,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions and development wo
 ## Quick Reference for AI Consumers
 
 ```yaml
-package_id: hello-world
-image: ghcr.io/start9labs/hello-world
-architectures: [x86_64, aarch64, riscv64]
+package_id: spaces-hex-tool
+upstream_version: 1.0.0
+image: custom (dockerBuild from source)
+architectures: [x86_64, aarch64]
 volumes:
   main: /data
 ports:

@@ -10,6 +10,9 @@ See the [StartOS Packaging Guide](https://docs.start9.com/packaging/) for comple
 # Install dependencies
 npm ci
 
-# Build universal package
+# Build for x86 only
+make x86
+
+# Build for all architectures
 make
 ```
